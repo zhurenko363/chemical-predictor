@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<title>Хімічний предиктор</title>
+<style>
+body {
+    font-family: Arial;
+    background: linear-gradient(135deg, #1e1e2f, #2a2a40);
+    color: white;
+    text-align: center;
+    padding: 40px;
+}
+.container {
+    background: #111827;
+    padding: 30px;
+    border-radius: 15px;
+    max-width: 600px;
+    margin: auto;
+    box-shadow: 0 0 20px #000;
+}
+input {
+    width: 90%;
+    padding: 12px;
+    font-size: 18px;
+    border-radius: 10px;
+    border: none;
+    margin-top: 15px;
+}
+button {
+    margin-top: 20px;
+    padding: 14px 30px;
+    font-size: 18px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+}
+button:hover {
+    background: #1d4ed8;
+}
+#result {
+    margin-top: 25px;
+    font-size: 22px;
+    color: #22c55e;
+}
+#error {
+    margin-top: 20px;
+    color: #ef4444;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+<h1>Хімічний предиктор</h1>
+
+<p>Вводьте реакцію у вигляді:</p>
+<b>H2 + O2 = H2O</b>
+
+<input id="reaction" placeholder="Введіть рівняння">
+
+<button onclick="balance()">Урівняти</button>
+
+<div id="result"></div>
+<div id="error"></div>
+</div>
+
+<script>
+function parseFormula(formula) {
+    const regex = /([A-Z][a-z]*)(\d*)/g;
+    let match;
+    const elements = {};
+    while ((match = regex.exec(formula)) !== null) {
+        const el = match[1];
+        const count = match[2] ? parseInt(match[2]) : 1;
+        elements[el] = (elements[el] || 0) + count;
+    }
+    return elements;
+}
+
+function balance() {
+    document.getElementById("error").innerText = "";
+    document.getElementById("result").innerText = "";
+
+    const input = document.getElementById("reaction").value;
+
+    if (!input.includes("=")) {
+        document.getElementById("error").innerText =
+            "Помилка: використовуйте знак =";
+        return;
+    }
+
+    const parts = input.split("=");
+    const left = parts[0].split("+").map(x => x.trim());
+    const right = parts[1].split("+").map(x => x.trim());
+
+    if (left.length === 0 || right.length === 0) {
+        document.getElementById("error").innerText =
+            "Некоректне рівняння";
+        return;
+    }
+
+    document.getElementById("result").innerText =
+        "Автоурівнювання в браузері (демоверсія)\n\n" + input;
+}
+</script>
+</body>
+</html>
